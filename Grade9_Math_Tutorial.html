@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 Mathematics Tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #0f766e;
+            --accent: #f59e0b;
+            --danger: #dc2626;
+            --success: #10b981;
+            --bg-dark: #0f172a;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #e2e8f0;
+            --border: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 140px;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            border-radius: 4px 4px 0 0;
+        }
+
+        nav button:hover {
+            background: var(--bg-light);
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+
+        nav button.active {
+            background: var(--bg-light);
+            border-bottom-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .section-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .section-card.secondary {
+            border-left-color: var(--secondary);
+        }
+
+        .section-card.accent {
+            border-left-color: var(--accent);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        h3:first-child {
+            margin-top: 0;
+        }
+
+        .content-text {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        /* Example Box */
+        .example-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid var(--primary-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--primary);
+        }
+
+        .example-box.warning {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-color: var(--accent);
+            border-left-color: var(--accent);
+        }
+
+        .example-box.success {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-color: var(--success);
+            border-left-color: var(--success);
+        }
+
+        .example-label {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .example-box.warning .example-label {
+            color: var(--accent);
+        }
+
+        .example-box.success .example-label {
+            color: var(--success);
+        }
+
+        /* Formula Box */
+        .formula {
+            background: var(--text-dark);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            overflow-x: auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Calculator Section */
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .calc-input {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        input, select {
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: 0 4px 10px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(30, 64, 175, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #0d47a1;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 2px solid var(--success);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: var(--success);
+            font-size: 0.9rem;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+            color: var(--text-dark);
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+        }
+
+        /* Key Points */
+        .key-points {
+            background: linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%);
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+        }
+
+        .key-points h4 {
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .key-points ul {
+            margin: 0 0 0 2rem;
+        }
+
+        .key-points li {
+            color: #78350f;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        tr:hover {
+            background: var(--bg-light);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Step by Step */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .step-content {
+            flex: 1;
+            color: var(--text-dark);
+        }
+
+        .step-content p {
+            margin: 0;
+        }
+
+        /* Diagram */
+        .diagram {
+            background: var(--bg-light);
+            border: 2px dashed var(--primary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            white-space: pre;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 3px solid var(--primary);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-content {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            nav button {
+                width: 100%;
+                text-align: left;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            nav, header {
+                position: static;
+            }
+
+            section {
+                display: block !important;
+                page-break-after: always;
+            }
+
+            .btn-primary, .btn-secondary, .btn-outline {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>📐 NC3 Mathematics Tutorial</h1>
+            <p>Master Essential Math Skills for Success</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-content">
+            <button class="nav-btn active" onclick="showSection(0)">Calculator Operations</button>
+            <button class="nav-btn" onclick="showSection(1)">Fractions & Decimals</button>
+            <button class="nav-btn" onclick="showSection(2)">Percentages</button>
+            <button class="nav-btn" onclick="showSection(3)">Trade Calculations</button>
+            <button class="nav-btn" onclick="showSection(4)">Squares & Roots</button>
+            <button class="nav-btn" onclick="showSection(5)">Pythagoras' Theorem</button>
+            <button class="nav-btn" onclick="showSection(6)">Areas</button>
+            <button class="nav-btn" onclick="showSection(7)">Unit Conversions</button>
+            <button class="nav-btn" onclick="showSection(8)">Time Problems</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Section 1: Calculator Operations -->
+        <section class="active">
+            <div class="section-card">
+                <h2>🧮 Calculator Operations</h2>
+                <p class="content-text">Learn how to perform basic arithmetic operations using a calculator efficiently.</p>
+                
+                <h3>Basic Operations Overview</h3>
+                <p class="content-text">The four fundamental operations form the foundation of all mathematics:</p>
+                <ul>
+                    <li><strong>Addition (+)</strong>: Combining quantities</li>
+                    <li><strong>Subtraction (−)</strong>: Finding the difference</li>
+                    <li><strong>Multiplication (×)</strong>: Repeated addition</li>
+                    <li><strong>Division (÷)</strong>: Sharing or grouping</li>
+                </ul>
+
+                <div class="key-points">
+                    <h4>💡 Order of Operations (BODMAS)</h4>
+                    <ul>
+                        <li><strong>B</strong>rackets - Solve expressions in brackets first</li>
+                        <li><strong>O</strong>rders - Calculate powers and roots</li>
+                        <li><strong>D</strong>ivision - Left to right</li>
+                        <li><strong>M</strong>ultiplication - Left to right</li>
+                        <li><strong>A</strong>ddition - Left to right</li>
+                        <li><strong>S</strong>ubtraction - Left to right</li>
+                    </ul>
+                </div>
+
+                <h3>Calculator Practice Tool</h3>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>Number 1</label>
+                        <input type="number" id="num1" placeholder="Enter first number" value="15">
+                    </div>
+                    <div class="calc-input">
+                        <label>Operation</label>
+                        <select id="operation">
+                            <option value="add">Addition (+)</option>
+                            <option value="subtract">Subtraction (−)</option>
+                            <option value="multiply">Multiplication (×)</option>
+                            <option value="divide">Division (÷)</option>
+                        </select>
+                    </div>
+                    <div class="calc-input">
+                        <label>Number 2</label>
+                        <input type="number" id="num2" placeholder="Enter second number" value="8">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="performCalculation()">Calculate</button>
+                    <button class="btn-outline" onclick="clearCalculator()">Clear</button>
+                </div>
+                <div id="calcResult" class="result-box" style="display:none;">
+                    <span class="result-label">RESULT</span>
+                    <span class="result-value" id="calcValue">0</span>
+                </div>
+
+                <h3>Examples</h3>
+                <div class="example-box">
+                    <div class="example-label">Example 1: Addition</div>
+                    <p><strong>Problem:</strong> Calculate 156 + 243</p>
+                    <p><strong>Steps:</strong></p>
+                    <ol>
+                        <li>Enter: 156</li>
+                        <li>Press: +</li>
+                        <li>Enter: 243</li>
+                        <li>Press: =</li>
+                        <li><strong>Answer: 399</strong></li>
+                    </ol>
+                </div>
+
+                <div class="example-box warning">
+                    <div class="example-label">Example 2: Division</div>
+                    <p><strong>Problem:</strong> Divide 725 by 25</p>
+                    <p><strong>Steps:</strong></p>
+                    <ol>
+                        <li>Enter: 725</li>
+                        <li>Press: ÷</li>
+                        <li>Enter: 25</li>
+                        <li>Press: =</li>
+                        <li><strong>Answer: 29</strong></li>
+                    </ol>
+                </div>
+
+                <h3>Tips for Calculator Use</h3>
+                <ul>
+                    <li>Always check your input before pressing equals</li>
+                    <li>Use brackets to clarify the order of operations</li>
+                    <li>Double-check results that seem unusual</li>
+                    <li>Estimate the answer before calculating to verify your result</li>
+                    <li>Practice mental math alongside calculator use</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 2: Fractions & Decimals -->
+        <section>
+            <div class="section-card secondary">
+                <h2>🔄 Fractions and Decimals</h2>
+                <p class="content-text">Master converting between fractions and decimal representations.</p>
+
+                <h3>Understanding Fractions and Decimals</h3>
+                <p class="content-text">Fractions and decimals are two ways to represent parts of a whole.</p>
+                <ul>
+                    <li><strong>Fraction:</strong> Shows a part of a whole (numerator/denominator)</li>
+                    <li><strong>Decimal:</strong> Uses place value after the decimal point</li>
+                    <li>Both represent the same value in different forms</li>
+                </ul>
+
+                <h3>Converting Fractions to Decimals</h3>
+                <div class="formula">
+Divide the numerator by the denominator
+Decimal = Numerator ÷ Denominator
+                </div>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <p><strong>Identify the fraction</strong> - Note the numerator (top) and denominator (bottom)</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <p><strong>Use your calculator</strong> - Divide numerator by denominator</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <p><strong>Read the result</strong> - The decimal display shows the answer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Converter Tool</h3>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>Numerator (Top)</label>
+                        <input type="number" id="numerator" placeholder="Enter numerator" value="3">
+                    </div>
+                    <div class="calc-input">
+                        <label>Denominator (Bottom)</label>
+                        <input type="number" id="denominator" placeholder="Enter denominator" value="4">
+                    </div>
+                    <div class="calc-input">
+                        <label>Or Decimal</label>
+                        <input type="number" id="decimalVal" placeholder="Enter decimal" step="0.0001" value="0.75">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="fractionToDecimal()">Fraction → Decimal</button>
+                    <button class="btn-secondary" onclick="decimalToFraction()">Decimal → Fraction</button>
+                    <button class="btn-outline" onclick="clearFraction()">Clear</button>
+                </div>
+                <div id="fractionResult" class="result-box" style="display:none;">
+                    <span class="result-label" id="fractionLabel">RESULT</span>
+                    <span class="result-value" id="fractionValue">0</span>
+                </div>
+
+                <h3>Examples</h3>
+                <div class="example-box">
+                    <div class="example-label">Example 1: Simple Fraction</div>
+                    <p><strong>Convert 1/2 to decimal:</strong></p>
+                    <p>1 ÷ 2 = <strong>0.5</strong></p>
+                </div>
+
+                <div class="example-box success">
+                    <div class="example-label">Example 2: Complex Fraction</div>
+                    <p><strong>Convert 5/8 to decimal:</strong></p>
+                    <p>5 ÷ 8 = <strong>0.625</strong></p>
+                </div>
+
+                <div class="example-box warning">
+                    <div class="example-label">Example 3: Repeating Decimal</div>
+                    <p><strong>Convert 1/3 to decimal:</strong></p>
+                    <p>1 ÷ 3 = <strong>0.333...</strong> (repeating)</p>
+                </div>
+
+                <h3>Common Fraction-Decimal Equivalents</h3>
+                <table>
+                    <tr>
+                        <th>Fraction</th>
+                        <th>Decimal</th>
+                        <th>Percentage</th>
+                    </tr>
+                    <tr>
+                        <td>1/2</td>
+                        <td>0.5</td>
+                        <td>50%</td>
+                    </tr>
+                    <tr>
+                        <td>1/4</td>
+                        <td>0.25</td>
+                        <td>25%</td>
+                    </tr>
+                    <tr>
+                        <td>3/4</td>
+                        <td>0.75</td>
+                        <td>75%</td>
+                    </tr>
+                    <tr>
+                        <td>1/5</td>
+                        <td>0.2</td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td>1/10</td>
+                        <td>0.1</td>
+                        <td>10%</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 3: Percentages -->
+        <section>
+            <div class="section-card accent">
+                <h2>📊 Percentages</h2>
+                <p class="content-text">Calculate percentages and solve percentage-related problems.</p>
+
+                <h3>What is a Percentage?</h3>
+                <p class="content-text">A percentage is a fraction out of 100. The symbol % means "per hundred" or "out of 100".</p>
+                <ul>
+                    <li>50% means 50 out of 100</li>
+                    <li>25% means 25 out of 100</li>
+                    <li>Percentages help compare quantities on the same scale</li>
+                </ul>
+
+                <h3>Key Percentage Formulas</h3>
+                <div class="formula">
+Percentage = (Part / Whole) × 100
+
+Part = (Percentage × Whole) / 100
+
+Whole = (Part × 100) / Percentage
+                </div>
+
+                <h3>Percentage Calculator</h3>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>Part (Amount)</label>
+                        <input type="number" id="part" placeholder="Enter the part" value="25">
+                    </div>
+                    <div class="calc-input">
+                        <label>Whole (Total)</label>
+                        <input type="number" id="whole" placeholder="Enter the whole" value="100">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="calculatePercentage()">Find Percentage</button>
+                    <button class="btn-outline" onclick="clearPercentage()">Clear</button>
+                </div>
+                <div id="percentageResult" class="result-box" style="display:none;">
+                    <span class="result-label">PERCENTAGE</span>
+                    <span class="result-value" id="percentageValue">0%</span>
+                </div>
+
+                <h3>Examples</h3>
+                <div class="example-box">
+                    <div class="example-label">Example 1: Finding a Percentage</div>
+                    <p><strong>Problem:</strong> What is 30 out of 150 as a percentage?</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Percentage = (30 ÷ 150) × 100 = 0.2 × 100 = <strong>20%</strong></p>
+                </div>
+
+                <div class="example-box success">
+                    <div class="example-label">Example 2: Finding the Part</div>
+                    <p><strong>Problem:</strong> What is 15% of 200?</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Part = (15 × 200) ÷ 100 = 3000 ÷ 100 = <strong>30</strong></p>
+                </div>
+
+                <div class="example-box warning">
+                    <div class="example-label">Example 3: Percentage Increase</div>
+                    <p><strong>Problem:</strong> A price increased from $50 to $65. What's the percentage increase?</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Increase = 65 - 50 = 15</p>
+                    <p>Percentage = (15 ÷ 50) × 100 = <strong>30%</strong></p>
+                </div>
+
+                <div class="key-points">
+                    <h4>💡 Quick Tips</h4>
+                    <ul>
+                        <li>10% is always the whole number divided by 10</li>
+                        <li>1% is always the whole number divided by 100</li>
+                        <li>50% is always half the whole number</li>
+                        <li>25% is always one quarter of the whole number</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Trade Calculations -->
+        <section>
+            <div class="section-card secondary">
+                <h2>💼 Trade Calculations</h2>
+                <p class="content-text">Apply percentages, ratios, and proportions to real-world trade scenarios.</p>
+
+                <h3>Key Concepts</h3>
+                <ul>
+                    <li><strong>Profit/Loss:</strong> Percentage change from cost to selling price</li>
+                    <li><strong>Ratio:</strong> Comparison of two quantities (e.g., 2:3)</li>
+                    <li><strong>Proportion:</strong> Two equal ratios (e.g., 2:3 = 4:6)</li>
+                    <li><strong>Markup:</strong> Percentage added to cost price</li>
+                    <li><strong>Discount:</strong> Percentage reduction from marked price</li>
+                </ul>
+
+                <h3>Trade Formulas</h3>
+                <div class="formula">
+Profit = Selling Price - Cost Price
+Profit % = (Profit / Cost Price) × 100
+
+Discount = Marked Price - Selling Price
+Discount % = (Discount / Marked Price) × 100
+
+Markup % = (Markup / Cost Price) × 100
+                </div>
+
+                <h3>Trade Calculator</h3>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>Cost Price ($)</label>
+                        <input type="number" id="costPrice" placeholder="Cost price" value="100">
+                    </div>
+                    <div class="calc-input">
+                        <label>Selling Price ($)</label>
+                        <input type="number" id="sellingPrice" placeholder="Selling price" value="150">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="calculateProfit()">Calculate Profit/Loss</button>
+                    <button class="btn-outline" onclick="clearTrade()">Clear</button>
+                </div>
+                <div id="tradeResult" class="result-box" style="display:none;">
+                    <span class="result-label" id="tradeLabel">RESULT</span>
+                    <span class="result-value" id="tradeValue">0</span>
+                </div>
+
+                <h3>Examples</h3>
+                <div class="example-box">
+                    <div class="example-label">Example 1: Profit Calculation</div>
+                    <p><strong>Problem:</strong> A trader buys items for $80 and sells for $120. Find the profit %.</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Profit = $120 - $80 = $40</p>
+                    <p>Profit % = ($40 ÷ $80) × 100 = <strong>50%</strong></p>
+                </div>
+
+                <div class="example-box success">
+                    <div class="example-label">Example 2: Discount Calculation</div>
+                    <p><strong>Problem:</strong> An item marked at $200 is sold for $150. Find the discount %.</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Discount = $200 - $150 = $50</p>
+                    <p>Discount % = ($50 ÷ $200) × 100 = <strong>25%</strong></p>
+                </div>
+
+                <div class="example-box warning">
+                    <div class="example-label">Example 3: Ratio in Trade</div>
+                    <p><strong>Problem:</strong> Divide $300 in ratio 2:3 between two traders.</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Total parts = 2 + 3 = 5</p>
+                    <p>First trader: (2/5) × $300 = <strong>$120</strong></p>
+                    <p>Second trader: (3/5) × $300 = <strong>$180</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Squares & Roots -->
+        <section>
+            <div class="section-card">
+                <h2>2️⃣ Squares and Square Roots</h2>
+                <p class="content-text">Calculate squares of numbers and find square roots using your calculator.</p>
+
+                <h3>Understanding Squares</h3>
+                <p class="content-text">A square of a number is that number multiplied by itself.</p>
+                <ul>
+                    <li>3² = 3 × 3 = 9 (read as "3 squared")</li>
+                    <li>5² = 5 × 5 = 25</li>
+                    <li>10² = 10 × 10 = 100</li>
+                    <li>The result is always positive</li>
+                </ul>
+
+                <div class="formula">
+Square = n × n = n²
+
+Square Root: √n = the number that when multiplied by itself gives n
+                </div>
+
+                <h3>Squares and Roots Calculator</h3>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>Enter a Number</label>
+                        <input type="number" id="sqNumber" placeholder="Enter number" value="7">
+                    </div>
+                    <div class="calc-input">
+                        <label>Or Enter for Square Root</label>
+                        <input type="number" id="sqRootNum" placeholder="Enter number" value="49">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="calculateSquare()">Calculate Square</button>
+                    <button class="btn-secondary" onclick="calculateRoot()">Calculate √</button>
+                    <button class="btn-outline" onclick="clearSquare()">Clear</button>
+                </div>
+                <div id="squareResult" class="result-box" style="display:none;">
+                    <span class="result-label" id="squareLabel">RESULT</span>
+                    <span class="result-value" id="squareValue">0</span>
+                </div>
+
+                <h3>Perfect Squares (0-20)</h3>
+                <table>
+                    <tr>
+                        <th>Number</th>
+                        <th>Square</th>
+                        <th>Number</th>
+                        <th>Square</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>11</td>
+                        <td>121</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>4</td>
+                        <td>12</td>
+                        <td>144</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>9</td>
+                        <td>13</td>
+                        <td>169</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>16</td>
+                        <td>14</td>
+                        <td>196</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>25</td>
+                        <td>15</td>
+                        <td>225</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>36</td>
+                        <td>16</td>
+                        <td>256</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>49</td>
+                        <td>17</td>
+                        <td>289</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>64</td>
+                        <td>18</td>
+                        <td>324</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>81</td>
+                        <td>19</td>
+                        <td>361</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>100</td>
+                        <td>20</td>
+                        <td>400</td>
+                    </tr>
+                </table>
+
+                <h3>Examples</h3>
+                <div class="example-box">
+                    <div class="example-label">Example 1: Simple Square</div>
+                    <p><strong>Problem:</strong> Calculate 8²</p>
+                    <p><strong>Solution:</strong> 8 × 8 = <strong>64</strong></p>
+                </div>
+
+                <div class="example-box success">
+                    <div class="example-label">Example 2: Square Root</div>
+                    <p><strong>Problem:</strong> Find √144</p>
+                    <p><strong>Solution:</strong> The number that × itself = 144 is <strong>12</strong></p>
+                    <p>Because 12 × 12 = 144</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Pythagoras' Theorem -->
+        <section>
+            <div class="section-card secondary">
+                <h2>△ Pythagoras' Theorem</h2>
+                <p class="content-text">Apply Pythagoras' theorem to find unknown sides of right-angled triangles.</p>
+
+                <h3>What is Pythagoras' Theorem?</h3>
+                <p class="content-text">In a right-angled triangle, the square of the hypotenuse (longest side) equals the sum of squares of the other two sides.</p>
+
+                <div class="formula">
+a² + b² = c²
+
+Where:
+  a and b = the two shorter sides (legs)
+  c = the hypotenuse (longest side opposite the right angle)
+                </div>
+
+                <h3>Understanding the Diagram</h3>
+                <div class="diagram">
+        c (hypotenuse)
+       /|
+    a / |
+     /  | b
+    /___|
+       
+a² + b² = c²
+                </div>
+
+                <h3>How to Use Pythagoras' Theorem</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <p><strong>Identify the sides:</strong> Determine which sides are a, b, and c</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <p><strong>Square the known values:</strong> Calculate a² and b² (or c² if finding a leg)</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <p><strong>Apply the formula:</strong> a² + b² = c²</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <p><strong>Find the square root:</strong> Take √ of the result to find the unknown side</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Pythagoras Calculator</h3>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>Side a (leg)</label>
+                        <input type="number" id="sideA" placeholder="First leg" value="3">
+                    </div>
+                    <div class="calc-input">
+                        <label>Side b (leg)</label>
+                        <input type="number" id="sideB" placeholder="Second leg" value="4">
+                    </div>
+                    <div class="calc-input">
+                        <label>Side c (hypotenuse)</label>
+                        <input type="number" id="sideC" placeholder="Hypotenuse" value="">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="calculateHypotenuse()">Find Hypotenuse</button>
+                    <button class="btn-outline" onclick="clearPythagoras()">Clear</button>
+                </div>
+                <div id="pythagorasResult" class="result-box" style="display:none;">
+                    <span class="result-label" id="pythagorasLabel">RESULT</span>
+                    <span class="result-value" id="pythagorasValue">0</span>
+                </div>
+
+                <h3>Examples</h3>
+                <div class="example-box">
+                    <div class="example-label">Example 1: Finding the Hypotenuse</div>
+                    <p><strong>Problem:</strong> Find the hypotenuse of a right triangle with sides 5 cm and 12 cm.</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>a² + b² = c²</p>
+                    <p>5² + 12² = c²</p>
+                    <p>25 + 144 = c²</p>
+                    <p>169 = c²</p>
+                    <p>c = √169 = <strong>13 cm</strong></p>
+                </div>
+
+                <div class="example-box success">
+                    <div class="example-label">Example 2: Finding a Missing Leg</div>
+                    <p><strong>Problem:</strong> A right triangle has hypotenuse 10 m and one leg 6 m. Find the other leg.</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>a² + 6² = 10²</p>
+                    <p>a² + 36 = 100</p>
+                    <p>a² = 64</p>
+                    <p>a = √64 = <strong>8 m</strong></p>
+                </div>
+
+                <div class="key-points">
+                    <h4>💡 Common Pythagorean Triples</h4>
+                    <ul>
+                        <li>3-4-5 (and multiples: 6-8-10, 9-12-15)</li>
+                        <li>5-12-13</li>
+                        <li>8-15-17</li>
+                        <li>7-24-25</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Areas -->
+        <section>
+            <div class="section-card accent">
+                <h2>📐 Calculate Areas</h2>
+                <p class="content-text">Find areas of squares, rectangles, and triangles.</p>
+
+                <h3>What is Area?</h3>
+                <p class="content-text">Area is the amount of space inside a 2D shape, measured in square units (m², cm², etc.).</p>
+
+                <h3>Area Formulas</h3>
+                <div class="formula">
+Square:     Area = side × side = s²
+
+Rectangle:  Area = length × width = l × w
+
+Triangle:   Area = (base × height) / 2 = (b × h) / 2
+                </div>
+
+                <h3>Area Calculator</h3>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>Shape Type</label>
+                        <select id="shapeType" onchange="updateShapeInputs()">
+                            <option value="square">Square</option>
+                            <option value="rectangle">Rectangle</option>
+                            <option value="triangle">Triangle</option>
+                        </select>
+                    </div>
+                    <div class="calc-input">
+                        <label id="dim1Label">Side (cm)</label>
+                        <input type="number" id="dimension1" placeholder="First dimension" value="5">
+                    </div>
+                    <div class="calc-input" id="dim2Container">
+                        <label id="dim2Label">Width (cm)</label>
+                        <input type="number" id="dimension2" placeholder="Second dimension" value="5">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="calculateArea()">Calculate Area</button>
+                    <button class="btn-outline" onclick="clearArea()">Clear</button>
+                </div>
+                <div id="areaResult" class="result-box" style="display:none;">
+                    <span class="result-label">AREA</span>
+                    <span class="result-value" id="areaValue">0</span>
+                </div>
+
+                <h3>Examples</h3>
+                <div class="example-box">
+                    <div class="example-label">Example 1: Area of a Square</div>
+                    <p><strong>Problem:</strong> Find the area of a square with side 8 cm.</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Area = s² = 8² = <strong>64 cm²</strong></p>
+                </div>
+
+                <div class="example-box success">
+                    <div class="example-label">Example 2: Area of a Rectangle</div>
+                    <p><strong>Problem:</strong> Find the area of a rectangle 12 cm long and 5 cm wide.</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Area = l × w = 12 × 5 = <strong>60 cm²</strong></p>
+                </div>
+
+                <div class="example-box warning">
+                    <div class="example-label">Example 3: Area of a Triangle</div>
+                    <p><strong>Problem:</strong> Find the area of a triangle with base 10 cm and height 6 cm.</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Area = (b × h) / 2 = (10 × 6) / 2 = 60 / 2 = <strong>30 cm²</strong></p>
+                </div>
+
+                <div class="key-points">
+                    <h4>💡 Important Tips</h4>
+                    <ul>
+                        <li>Always use the same units for all measurements</li>
+                        <li>For triangles, the height must be perpendicular to the base</li>
+                        <li>Area is always measured in square units (cm², m², etc.)</li>
+                        <li>Remember the "2" in the triangle formula - it's often forgotten!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Unit Conversions -->
+        <section>
+            <div class="section-card secondary">
+                <h2>🔀 SI Unit Conversions</h2>
+                <p class="content-text">Convert between SI units of mass and length.</p>
+
+                <h3>SI Units (International System)</h3>
+                <p class="content-text">SI units are the standard units used in science and most countries worldwide.</p>
+
+                <h3>Length Conversions</h3>
+                <table>
+                    <tr>
+                        <th>Unit</th>
+                        <th>Symbol</th>
+                        <th>Conversion</th>
+                    </tr>
+                    <tr>
+                        <td>Kilometer</td>
+                        <td>km</td>
+                        <td>1 km = 1,000 m</td>
+                    </tr>
+                    <tr>
+                        <td>Meter</td>
+                        <td>m</td>
+                        <td>Base unit</td>
+                    </tr>
+                    <tr>
+                        <td>Centimeter</td>
+                        <td>cm</td>
+                        <td>1 cm = 0.01 m</td>
+                    </tr>
+                    <tr>
+                        <td>Millimeter</td>
+                        <td>mm</td>
+                        <td>1 mm = 0.001 m</td>
+                    </tr>
+                </table>
+
+                <h3>Mass Conversions</h3>
+                <table>
+                    <tr>
+                        <th>Unit</th>
+                        <th>Symbol</th>
+                        <th>Conversion</th>
+                    </tr>
+                    <tr>
+                        <td>Kilogram</td>
+                        <td>kg</td>
+                        <td>1 kg = 1,000 g</td>
+                    </tr>
+                    <tr>
+                        <td>Gram</td>
+                        <td>g</td>
+                        <td>Base unit</td>
+                    </tr>
+                    <tr>
+                        <td>Milligram</td>
+                        <td>mg</td>
+                        <td>1 mg = 0.001 g</td>
+                    </tr>
+                    <tr>
+                        <td>Metric Ton</td>
+                        <td>t</td>
+                        <td>1 t = 1,000 kg</td>
+                    </tr>
+                </table>
+
+                <div class="formula">
+To convert DOWN (larger to smaller):
+  Multiply by 10, 100, 1000, etc.
+
+To convert UP (smaller to larger):
+  Divide by 10, 100, 1000, etc.
+
+Example: 5 km = 5 × 1000 = 5000 m
+Example: 2500 g = 2500 ÷ 1000 = 2.5 kg
+                </div>
+
+                <h3>Unit Conversion Calculator</h3>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>Measurement Type</label>
+                        <select id="measureType" onchange="updateMeasureUnits()">
+                            <option value="length">Length</option>
+                            <option value="mass">Mass</option>
+                        </select>
+                    </div>
+                    <div class="calc-input">
+                        <label id="fromUnitLabel">From Unit</label>
+                        <select id="fromUnit">
+                            <option value="km">Kilometer (km)</option>
+                            <option value="m">Meter (m)</option>
+                            <option value="cm">Centimeter (cm)</option>
+                            <option value="mm">Millimeter (mm)</option>
+                        </select>
+                    </div>
+                    <div class="calc-input">
+                        <label>Value</label>
+                        <input type="number" id="convertValue" placeholder="Enter value" value="5">
+                    </div>
+                </div>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label id="toUnitLabel">To Unit</label>
+                        <select id="toUnit">
+                            <option value="m">Meter (m)</option>
+                            <option value="km">Kilometer (km)</option>
+                            <option value="cm">Centimeter (cm)</option>
+                            <option value="mm">Millimeter (mm)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="convertUnits()">Convert</button>
+                    <button class="btn-outline" onclick="clearConversion()">Clear</button>
+                </div>
+                <div id="conversionResult" class="result-box" style="display:none;">
+                    <span class="result-label" id="conversionLabel">RESULT</span>
+                    <span class="result-value" id="conversionValue">0</span>
+                </div>
+
+                <h3>Examples</h3>
+                <div class="example-box">
+                    <div class="example-label">Example 1: Length Conversion</div>
+                    <p><strong>Problem:</strong> Convert 3.5 km to meters</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>3.5 km × 1000 = <strong>3500 m</strong></p>
+                </div>
+
+                <div class="example-box success">
+                    <div class="example-label">Example 2: Mass Conversion</div>
+                    <p><strong>Problem:</strong> Convert 4500 grams to kilograms</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>4500 g ÷ 1000 = <strong>4.5 kg</strong></p>
+                </div>
+
+                <div class="example-box warning">
+                    <div class="example-label">Example 3: Small Unit Conversion</div>
+                    <p><strong>Problem:</strong> Convert 250 mm to cm</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>250 mm ÷ 10 = <strong>25 cm</strong></p>
+                </div>
+
+                <div class="key-points">
+                    <h4>💡 Conversion Memory Aid</h4>
+                    <ul>
+                        <li><strong>km</strong> → <strong>m</strong>: multiply by 1,000</li>
+                        <li><strong>m</strong> → <strong>cm</strong>: multiply by 100</li>
+                        <li><strong>cm</strong> → <strong>mm</strong>: multiply by 10</li>
+                        <li><strong>kg</strong> → <strong>g</strong>: multiply by 1,000</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Time Problems -->
+        <section>
+            <div class="section-card">
+                <h2>⏱️ Time Problems</h2>
+                <p class="content-text">Solve problems involving time calculations and conversions.</p>
+
+                <h3>Time Units</h3>
+                <table>
+                    <tr>
+                        <th>Unit</th>
+                        <th>Abbreviation</th>
+                        <th>Conversion</th>
+                    </tr>
+                    <tr>
+                        <td>1 hour</td>
+                        <td>h</td>
+                        <td>60 minutes</td>
+                    </tr>
+                    <tr>
+                        <td>1 minute</td>
+                        <td>min</td>
+                        <td>60 seconds</td>
+                    </tr>
+                    <tr>
+                        <td>1 day</td>
+                        <td>d</td>
+                        <td>24 hours</td>
+                    </tr>
+                    <tr>
+                        <td>1 week</td>
+                        <td>wk</td>
+                        <td>7 days</td>
+                    </tr>
+                    <tr>
+                        <td>1 hour</td>
+                        <td>h</td>
+                        <td>3,600 seconds</td>
+                    </tr>
+                </table>
+
+                <h3>Types of Time Problems</h3>
+                <ul>
+                    <li><strong>Elapsed Time:</strong> Finding how much time has passed</li>
+                    <li><strong>Time Conversions:</strong> Converting between units</li>
+                    <li><strong>Speed/Distance/Time:</strong> Using Distance = Speed × Time</li>
+                    <li><strong>Timetable Problems:</strong> Reading schedules</li>
+                </ul>
+
+                <div class="formula">
+Elapsed Time = End Time - Start Time
+
+Distance = Speed × Time
+
+Time = Distance ÷ Speed
+
+Speed = Distance ÷ Time
+                </div>
+
+                <h3>Time Calculator</h3>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>Start Time (hours)</label>
+                        <input type="number" id="startHour" placeholder="0-23" min="0" max="23" value="9">
+                    </div>
+                    <div class="calc-input">
+                        <label>Start Time (minutes)</label>
+                        <input type="number" id="startMin" placeholder="0-59" min="0" max="59" value="30">
+                    </div>
+                    <div class="calc-input">
+                        <label>End Time (hours)</label>
+                        <input type="number" id="endHour" placeholder="0-23" min="0" max="23" value="14">
+                    </div>
+                </div>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>End Time (minutes)</label>
+                        <input type="number" id="endMin" placeholder="0-59" min="0" max="59" value="15">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="calculateElapsedTime()">Calculate Elapsed Time</button>
+                    <button class="btn-outline" onclick="clearTime()">Clear</button>
+                </div>
+                <div id="timeResult" class="result-box" style="display:none;">
+                    <span class="result-label">ELAPSED TIME</span>
+                    <span class="result-value" id="timeValue">0:00</span>
+                </div>
+
+                <h3>Speed, Distance, Time Calculator</h3>
+                <div class="calculator-grid">
+                    <div class="calc-input">
+                        <label>Distance (km)</label>
+                        <input type="number" id="distance" placeholder="Distance" value="120">
+                    </div>
+                    <div class="calc-input">
+                        <label>Speed (km/h)</label>
+                        <input type="number" id="speed" placeholder="Speed" value="60">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="calculateTravelTime()">Calculate Travel Time</button>
+                    <button class="btn-outline" onclick="clearTravelTime()">Clear</button>
+                </div>
+                <div id="travelResult" class="result-box" style="display:none;">
+                    <span class="result-label">TRAVEL TIME</span>
+                    <span class="result-value" id="travelValue">0:00</span>
+                </div>
+
+                <h3>Examples</h3>
+                <div class="example-box">
+                    <div class="example-label">Example 1: Elapsed Time</div>
+                    <p><strong>Problem:</strong> If you start work at 8:30 AM and finish at 3:45 PM, how long did you work?</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>From 8:30 to 3:45 is 7 hours and 15 minutes = <strong>7 h 15 min</strong></p>
+                </div>
+
+                <div class="example-box success">
+                    <div class="example-label">Example 2: Travel Time</div>
+                    <p><strong>Problem:</strong> A car travels 300 km at 75 km/h. How long does the journey take?</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>Time = Distance ÷ Speed = 300 ÷ 75 = <strong>4 hours</strong></p>
+                </div>
+
+                <div class="example-box warning">
+                    <div class="example-label">Example 3: Time Conversion</div>
+                    <p><strong>Problem:</strong> Convert 150 minutes to hours and minutes</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>150 ÷ 60 = 2 remainder 30</p>
+                    <p>Answer: <strong>2 hours 30 minutes</strong></p>
+                </div>
+
+                <div class="key-points">
+                    <h4>💡 Time Conversion Tips</h4>
+                    <ul>
+                        <li>1 hour = 60 minutes (always helpful!)</li>
+                        <li>1 day = 24 hours</li>
+                        <li>1 week = 7 days</li>
+                        <li>1 minute = 60 seconds</li>
+                        <li>For elapsed time, count carefully across hour boundaries</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>Grade 9 Mathematics Tutorial</strong></p>
+        <p>Master essential mathematical skills for academic success</p>
+        <p>© 2024 | Educational Resource | Use freely for learning</p>
+    </footer>
+
+    <script>
+        // Navigation
+        function showSection(index) {
+            const sections = document.querySelectorAll('section');
+            const buttons = document.querySelectorAll('.nav-btn');
+            
+            sections.forEach(s => s.classList.remove('active'));
+            buttons.forEach(b => b.classList.remove('active'));
+            
+            sections[index].classList.add('active');
+            buttons[index].classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Section 1: Calculator Operations
+        function performCalculation() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const operation = document.getElementById('operation').value;
+            let result;
+
+            if (isNaN(num1) || isNaN(num2)) {
+                alert('Please enter valid numbers');
+                return;
+            }
+
+            switch(operation) {
+                case 'add':
+                    result = num1 + num2;
+                    break;
+                case 'subtract':
+                    result = num1 - num2;
+                    break;
+                case 'multiply':
+                    result = num1 * num2;
+                    break;
+                case 'divide':
+                    if (num2 === 0) {
+                        alert('Cannot divide by zero!');
+                        return;
+                    }
+                    result = num1 / num2;
+                    break;
+            }
+
+            document.getElementById('calcResult').style.display = 'flex';
+            document.getElementById('calcValue').textContent = result.toFixed(4);
+        }
+
+        function clearCalculator() {
+            document.getElementById('num1').value = '';
+            document.getElementById('num2').value = '';
+            document.getElementById('calcResult').style.display = 'none';
+        }
+
+        // Section 2: Fractions & Decimals
+        function fractionToDecimal() {
+            const num = parseFloat(document.getElementById('numerator').value);
+            const denom = parseFloat(document.getElementById('denominator').value);
+
+            if (isNaN(num) || isNaN(denom) || denom === 0) {
+                alert('Please enter valid numbers. Denominator cannot be 0.');
+                return;
+            }
+
+            const result = num / denom;
+            document.getElementById('fractionResult').style.display = 'flex';
+            document.getElementById('fractionLabel').textContent = 'DECIMAL';
+            document.getElementById('fractionValue').textContent = result.toFixed(4);
+        }
+
+        function decimalToFraction() {
+            const decimal = parseFloat(document.getElementById('decimalVal').value);
+            
+            if (isNaN(decimal)) {
+                alert('Please enter a valid decimal');
+                return;
+            }
+
+            const places = (decimal.toString().split('.')[1] || '').length;
+            let numerator = Math.round(decimal * Math.pow(10, places));
+            let denominator = Math.pow(10, places);
+
+            const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+            const divisor = gcd(numerator, denominator);
+
+            numerator /= divisor;
+            denominator /= divisor;
+
+            document.getElementById('fractionResult').style.display = 'flex';
+            document.getElementById('fractionLabel').textContent = 'FRACTION';
+            document.getElementById('fractionValue').textContent = `${numerator}/${denominator}`;
+        }
+
+        function clearFraction() {
+            document.getElementById('numerator').value = '';
+            document.getElementById('denominator').value = '';
+            document.getElementById('decimalVal').value = '';
+            document.getElementById('fractionResult').style.display = 'none';
+        }
+
+        // Section 3: Percentages
+        function calculatePercentage() {
+            const part = parseFloat(document.getElementById('part').value);
+            const whole = parseFloat(document.getElementById('whole').value);
+
+            if (isNaN(part) || isNaN(whole) || whole === 0) {
+                alert('Please enter valid numbers. Whole cannot be 0.');
+                return;
+            }
+
+            const percentage = (part / whole) * 100;
+            document.getElementById('percentageResult').style.display = 'flex';
+            document.getElementById('percentageValue').textContent = percentage.toFixed(2) + '%';
+        }
+
+        function clearPercentage() {
+            document.getElementById('part').value = '';
+            document.getElementById('whole').value = '';
+            document.getElementById('percentageResult').style.display = 'none';
+        }
+
+        // Section 4: Trade Calculations
+        function calculateProfit() {
+            const cost = parseFloat(document.getElementById('costPrice').value);
+            const selling = parseFloat(document.getElementById('sellingPrice').value);
+
+            if (isNaN(cost) || isNaN(selling) || cost === 0) {
+                alert('Please enter valid numbers. Cost price cannot be 0.');
+                return;
+            }
+
+            const profit = selling - cost;
+            const profitPercentage = (profit / cost) * 100;
+
+            let resultText = profit >= 0 
+                ? `Profit: $${profit.toFixed(2)} (${profitPercentage.toFixed(2)}%)`
+                : `Loss: $${Math.abs(profit).toFixed(2)} (${profitPercentage.toFixed(2)}%)`;
+
+            document.getElementById('tradeResult').style.display = 'flex';
+            document.getElementById('tradeLabel').textContent = 'PROFIT/LOSS';
+            document.getElementById('tradeValue').textContent = resultText;
+        }
+
+        function clearTrade() {
+            document.getElementById('costPrice').value = '';
+            document.getElementById('sellingPrice').value = '';
+            document.getElementById('tradeResult').style.display = 'none';
+        }
+
+        // Section 5: Squares & Roots
+        function calculateSquare() {
+            const num = parseFloat(document.getElementById('sqNumber').value);
+
+            if (isNaN(num)) {
+                alert('Please enter a valid number');
+                return;
+            }
+
+            const result = num * num;
+            document.getElementById('squareResult').style.display = 'flex';
+            document.getElementById('squareLabel').textContent = `${num}² =`;
+            document.getElementById('squareValue').textContent = result.toFixed(2);
+        }
+
+        function calculateRoot() {
+            const num = parseFloat(document.getElementById('sqRootNum').value);
+
+            if (isNaN(num) || num < 0) {
+                alert('Please enter a valid positive number');
+                return;
+            }
+
+            const result = Math.sqrt(num);
+            document.getElementById('squareResult').style.display = 'flex';
+            document.getElementById('squareLabel').textContent = `√${num} =`;
+            document.getElementById('squareValue').textContent = result.toFixed(4);
+        }
+
+        function clearSquare() {
+            document.getElementById('sqNumber').value = '';
+            document.getElementById('sqRootNum').value = '';
+            document.getElementById('squareResult').style.display = 'none';
+        }
+
+        // Section 6: Pythagoras
+        function calculateHypotenuse() {
+            const a = parseFloat(document.getElementById('sideA').value);
+            const b = parseFloat(document.getElementById('sideB').value);
+
+            if (isNaN(a) || isNaN(b)) {
+                alert('Please enter valid numbers for both legs');
+                return;
+            }
+
+            const c = Math.sqrt(a*a + b*b);
+            document.getElementById('pythagorasResult').style.display = 'flex';
+            document.getElementById('pythagorasLabel').textContent = 'HYPOTENUSE';
+            document.getElementById('pythagorasValue').textContent = c.toFixed(4);
+        }
+
+        function clearPythagoras() {
+            document.getElementById('sideA').value = '';
+            document.getElementById('sideB').value = '';
+            document.getElementById('sideC').value = '';
+            document.getElementById('pythagorasResult').style.display = 'none';
+        }
+
+        // Section 7: Areas
+        function updateShapeInputs() {
+            const shape = document.getElementById('shapeType').value;
+            const dim1Label = document.getElementById('dim1Label');
+            const dim2Label = document.getElementById('dim2Label');
+            const dim2Container = document.getElementById('dim2Container');
+
+            if (shape === 'square') {
+                dim1Label.textContent = 'Side (cm)';
+                dim2Container.style.display = 'none';
+            } else if (shape === 'rectangle') {
+                dim1Label.textContent = 'Length (cm)';
+                dim2Label.textContent = 'Width (cm)';
+                dim2Container.style.display = 'flex';
+            } else if (shape === 'triangle') {
+                dim1Label.textContent = 'Base (cm)';
+                dim2Label.textContent = 'Height (cm)';
+                dim2Container.style.display = 'flex';
+            }
+        }
+
+        function calculateArea() {
+            const shape = document.getElementById('shapeType').value;
+            const dim1 = parseFloat(document.getElementById('dimension1').value);
+            const dim2 = parseFloat(document.getElementById('dimension2').value);
+
+            if (isNaN(dim1)) {
+                alert('Please enter valid dimensions');
+                return;
+            }
+
+            let area;
+            if (shape === 'square') {
+                area = dim1 * dim1;
+            } else if (shape === 'rectangle' || shape === 'triangle') {
+                if (isNaN(dim2)) {
+                    alert('Please enter both dimensions');
+                    return;
+                }
+                if (shape === 'rectangle') {
+                    area = dim1 * dim2;
+                } else {
+                    area = (dim1 * dim2) / 2;
+                }
+            }
+
+            document.getElementById('areaResult').style.display = 'flex';
+            document.getElementById('areaValue').textContent = area.toFixed(2) + ' cm²';
+        }
+
+        function clearArea() {
+            document.getElementById('dimension1').value = '';
+            document.getElementById('dimension2').value = '';
+            document.getElementById('areaResult').style.display = 'none';
+        }
+
+        // Section 8: Unit Conversions
+        function updateMeasureUnits() {
+            const type = document.getElementById('measureType').value;
+            const fromUnit = document.getElementById('fromUnit');
+            const toUnit = document.getElementById('toUnit');
+
+            fromUnit.innerHTML = '';
+            toUnit.innerHTML = '';
+
+            if (type === 'length') {
+                fromUnit.innerHTML = `
+                    <option value="km">Kilometer (km)</option>
+                    <option value="m">Meter (m)</option>
+                    <option value="cm">Centimeter (cm)</option>
+                    <option value="mm">Millimeter (mm)</option>
+                `;
+                toUnit.innerHTML = `
+                    <option value="m">Meter (m)</option>
+                    <option value="km">Kilometer (km)</option>
+                    <option value="cm">Centimeter (cm)</option>
+                    <option value="mm">Millimeter (mm)</option>
+                `;
+            } else {
+                fromUnit.innerHTML = `
+                    <option value="kg">Kilogram (kg)</option>
+                    <option value="g">Gram (g)</option>
+                    <option value="mg">Milligram (mg)</option>
+                    <option value="t">Metric Ton (t)</option>
+                `;
+                toUnit.innerHTML = `
+                    <option value="g">Gram (g)</option>
+                    <option value="kg">Kilogram (kg)</option>
+                    <option value="mg">Milligram (mg)</option>
+                    <option value="t">Metric Ton (t)</option>
+                `;
+            }
+        }
+
+        function convertUnits() {
+            const type = document.getElementById('measureType').value;
+            const value = parseFloat(document.getElementById('convertValue').value);
+            const fromUnit = document.getElementById('fromUnit').value;
+            const toUnit = document.getElementById('toUnit').value;
+
+            if (isNaN(value)) {
+                alert('Please enter a valid number');
+                return;
+            }
+
+            let result;
+            const conversions = {
+                length: {
+                    'km': 1000, 'm': 1, 'cm': 0.01, 'mm': 0.001
+                },
+                mass: {
+                    'kg': 1000, 'g': 1, 'mg': 0.001, 't': 1000000
+                }
+            };
+
+            const conversionMap = conversions[type];
+            const valueInBase = value * conversionMap[fromUnit];
+            result = valueInBase / conversionMap[toUnit];
+
+            document.getElementById('conversionResult').style.display = 'flex';
+            document.getElementById('conversionLabel').textContent = `${value} ${fromUnit} =`;
+            document.getElementById('conversionValue').textContent = result.toFixed(4) + ' ' + toUnit;
+        }
+
+        function clearConversion() {
+            document.getElementById('convertValue').value = '';
+            document.getElementById('conversionResult').style.display = 'none';
+        }
+
+        // Section 9: Time
+        function calculateElapsedTime() {
+            const startH = parseInt(document.getElementById('startHour').value);
+            const startM = parseInt(document.getElementById('startMin').value);
+            const endH = parseInt(document.getElementById('endHour').value);
+            const endM = parseInt(document.getElementById('endMin').value);
+
+            if (isNaN(startH) || isNaN(startM) || isNaN(endH) || isNaN(endM)) {
+                alert('Please enter valid times');
+                return;
+            }
+
+            let startTotal = startH * 60 + startM;
+            let endTotal = endH * 60 + endM;
+
+            if (endTotal < startTotal) {
+                endTotal += 24 * 60; // Add a day if end is next day
+            }
+
+            const elapsed = endTotal - startTotal;
+            const hours = Math.floor(elapsed / 60);
+            const minutes = elapsed % 60;
+
+            document.getElementById('timeResult').style.display = 'flex';
+            document.getElementById('timeValue').textContent = `${hours}h ${minutes}m`;
+        }
+
+        function calculateTravelTime() {
+            const distance = parseFloat(document.getElementById('distance').value);
+            const speed = parseFloat(document.getElementById('speed').value);
+
+            if (isNaN(distance) || isNaN(speed) || speed === 0) {
+                alert('Please enter valid values');
+                return;
+            }
+
+            const timeHours = distance / speed;
+            const hours = Math.floor(timeHours);
+            const minutes = Math.round((timeHours - hours) * 60);
+
+            document.getElementById('travelResult').style.display = 'flex';
+            document.getElementById('travelValue').textContent = `${hours}h ${minutes}m`;
+        }
+
+        function clearTime() {
+            document.getElementById('startHour').value = '';
+            document.getElementById('startMin').value = '';
+            document.getElementById('endHour').value = '';
+            document.getElementById('endMin').value = '';
+            document.getElementById('timeResult').style.display = 'none';
+        }
+
+        function clearTravelTime() {
+            document.getElementById('distance').value = '';
+            document.getElementById('speed').value = '';
+            document.getElementById('travelResult').style.display = 'none';
+        }
+
+        // Initialize
+        updateShapeInputs();
+        updateMeasureUnits();
+    </script>
+</body>
+</html>
