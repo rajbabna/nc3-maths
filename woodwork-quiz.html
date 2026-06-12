@@ -1,0 +1,781 @@
+Skip to main content
+Google Classroom
+Classroom
+NCIT - L3 Basic Mathematics (Cohort 2)
+IT
+Stream
+Classwork
+People
+Grades
+Classwork for NCIT - L3 Basic Mathematics (Cohort 2) IT - Classroom
+Topic filterTopic filterTopic filter
+All topics
+No topic
+book
+Convert fractions into decimals and vice versa.
+Draft
+Mathematics Revision Web Page
+book
+NC3 - Mathematics Web Page
+Posted May 28
+Aptitude Test MCQ
+book
+Mathematics & Trade Calculations
+Posted Mar 16
+Syllabus
+book
+Basic Math's Syllabus
+Posted Feb 13
+CLASS TEST
+book
+01 - Applied Mathematics and Workplace Calculation
+Draft
+Exam Revision
+book
+Case Study: "The Artisan’s Workshop Expansion"
+Posted Mar 24
+book
+Short Answer Questions
+Draft
+live_help
+30 Applied Math MCQs - Exam Revision
+Draft
+Class Test
+assignment
+MCQ - Semester 1
+Draft
+Revision
+live_help
+Revision 1 - Structured Questions
+Draft
+live_help
+Structured and Short answer questions
+Draft
+assignment
+Semester 1 Revision Questions
+Draft
+1 - Math's Operators
+book
+EX_01 - Calculator Skills: Basic to Scenarios
+Posted Mar 25
+book
+Calculator Operations: Scenario Practice
+Posted Mar 17
+book
+Simple Tax Calculation logic
+Edited Feb 16
+book
+1. Perform addition, subtraction, multiplication and division with the use of a calculator.
+Posted Feb 13
+2 - Fractions & Decimals
+book
+Convert fractions into decimals and vice versa.
+Posted Feb 13
+3 - Find out the percentages, given suitable data.
+book
+Woodwork quiz
+Posted May 21
+woodwork-quiz.html
+HTML
+
+book
+Find out the percentages, given suitable data.
+Posted Apr 22
+4. Perform calculations related to the trade involving percentage, ratio and proportion.
+book
+Perform calculations related to the trade involving percentage, ratio and proportion.
+Edited May 14
+6 - Calculate a side of a right-angle triangle given other data, using Pythagoras' theorem.
+book
+Calculate a side of a right-angle triangle given other data, using Pythagoras' theorem.
+Posted Apr 22
+7. Calculate areas of squares, rectangles and triangles.
+book
+Calculate areas of squares, rectangles and triangles.
+Posted Apr 22
+8. Convert SI units of mass and length.
+book
+Convert SI units of mass and length.
+Posted Apr 22
+9. Solve problems involving time.
+book
+Solve problems involving time.
+Posted Apr 22
+10. Work out the perimeters and areas of plain shapes
+book
+Work out the perimeters and areas of plain shapes
+Posted Apr 22
+13-Perform calculations involving profit and loss, discount, commission, simple interest and hire pu
+book
+Perform calculations involving profit and loss, discount, commission, simple interest and hire purchase.
+Posted Apr 22
+14. Perform calculations involving total cost related to purchase of materials. 16. Calculate the co
+book
+Ex_01 - Material Cost & Cost Analysis and Graph Interpretation
+Posted Apr 22
+book
+Perform calculations involving total cost related to purchase of materials & Calculate the costing for a small work.
+Posted Apr 22
+15. Calculate the costing for a small work.
+book
+The Fabrication Shop Math Challenge
+Posted Apr 22
+book
+Project Costing Exercise: The "Artisan Coffee Table"
+Posted Apr 22
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Woodwork Maths Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F2EBE0;
+    --surface: #FAF6F1;
+    --card: #FFFFFF;
+    --border: #D9CEBC;
+    --border-dark: #B8A990;
+    --text: #1E1710;
+    --muted: #7A6E5F;
+    --accent: #7C4A1E;
+    --accent-light: #F5EAE0;
+    --accent-mid: #C4855A;
+    --success: #3A6B3A;
+    --success-light: #EAF3E8;
+    --danger: #8B2A2A;
+    --danger-light: #FCF0EE;
+    --gold: #A87C2A;
+    --wood1: #8B5E3C;
+    --wood2: #C49A6C;
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 1rem 5rem;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(124,74,30,0.03) 0px, rgba(124,74,30,0.03) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(0deg, rgba(124,74,30,0.03) 0px, rgba(124,74,30,0.03) 1px, transparent 1px, transparent 40px);
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    max-width: 580px;
+    width: 100%;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid #D9B49A;
+    border-radius: 4px;
+    padding: 5px 14px;
+    margin-bottom: 1.1rem;
+  }
+
+  .saw-icon { font-size: 14px; }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .topic-pills {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* Container */
+  .quiz-container { width: 100%; max-width: 580px; }
+
+  /* Progress */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--wood1), var(--wood2));
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 40px;
+    text-align: right;
+  }
+
+  /* Dot tracker */
+  .dot-row {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dot:hover { border-color: var(--accent-mid); }
+  .dot.current { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .dot.correct { background: var(--success); border-color: var(--success); color: #fff; }
+  .dot.wrong { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(30,23,16,0.06);
+  }
+
+  .card-top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--wood1), var(--wood2));
+    border-radius: 16px 16px 0 0;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .q-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid #D9B49A;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .topic-tag {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .answer-input {
+    width: 110px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -moz-appearance: textfield;
+  }
+  .answer-input::-webkit-outer-spin-button,
+  .answer-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .answer-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,74,30,0.1); }
+  .answer-input:disabled { opacity: 0.55; }
+
+  .unit {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .check-btn {
+    padding: 10px 22px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .check-btn:hover:not(:disabled) { background: #5E3615; }
+  .check-btn:active:not(:disabled) { transform: scale(0.97); }
+  .check-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .hint {
+    margin-top: 0.75rem;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .feedback {
+    margin-top: 1rem;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    display: none;
+  }
+  .feedback.correct {
+    background: var(--success-light);
+    color: var(--success);
+    border: 1px solid #B8D9B8;
+    display: block;
+  }
+  .feedback.wrong {
+    background: var(--danger-light);
+    color: var(--danger);
+    border: 1px solid #F0C0C0;
+    display: block;
+  }
+
+  /* Nav */
+  .nav-row {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .nav-btn {
+    padding: 11px 26px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1.5px solid var(--border-dark);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--accent-light); border-color: var(--accent-mid); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .nav-btn.primary:hover:not(:disabled) { background: #5E3615; }
+
+  /* Score card */
+  .score-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    display: none;
+    box-shadow: 0 2px 8px rgba(30,23,16,0.06);
+  }
+  .score-icon { font-size: 52px; margin-bottom: 1rem; display: block; }
+  .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .score-sub-text { font-size: 16px; color: var(--muted); margin: 0.25rem 0 1rem; }
+  .score-msg { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+  .score-detail { font-size: 14px; color: var(--muted); margin-bottom: 2rem; }
+
+  .breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .bd { border-radius: 12px; padding: 1.1rem; border: 1px solid; }
+  .bd.c { background: var(--success-light); border-color: #B8D9B8; }
+  .bd.w { background: var(--danger-light); border-color: #F0C0C0; }
+  .bd-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 600; }
+  .bd.c .bd-num { color: var(--success); }
+  .bd.w .bd-num { color: var(--danger); }
+  .bd-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+  .bd.c .bd-label { color: var(--success); }
+  .bd.w .bd-label { color: var(--danger); }
+
+  .restart-btn {
+    padding: 12px 40px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .restart-btn:hover { background: #5E3615; }
+
+  @media (max-width: 480px) {
+    .card { padding: 1.4rem; }
+    .q-text { font-size: 17px; }
+    .breakdown { grid-template-columns: 1fr 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge"><span class="saw-icon">🪚</span> Woodwork &amp; Carpentry</div>
+  <h1>Maths in the Workshop</h1>
+  <p class="subtitle">10 questions on percentage, ratio &amp; proportion</p>
+  <div class="topic-pills">
+    <span class="pill">Percentage</span>
+    <span class="pill">Ratio</span>
+    <span class="pill">Proportion</span>
+  </div>
+</header>
+
+<div class="quiz-container">
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:10%"></div></div>
+    <span class="progress-label" id="progress-label">1 / 10</span>
+  </div>
+
+  <div class="dot-row" id="dot-row"></div>
+
+  <div id="quiz-area">
+    <div class="card" id="qcard">
+      <div class="card-top-bar"></div>
+      <div class="q-meta">
+        <span class="q-tag" id="q-tag">Question 1</span>
+        <span class="topic-tag" id="topic-tag">Percentage</span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="input-row">
+        <input class="answer-input" type="number" id="answer-input" placeholder="?" step="any" />
+        <span class="unit" id="unit-label"></span>
+        <button class="check-btn" id="check-btn">Check</button>
+      </div>
+      <div class="hint" id="hint"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">← Back</button>
+      <button class="nav-btn primary" id="next-btn" onclick="navigate(1)">Next →</button>
+    </div>
+  </div>
+
+  <div class="score-card" id="score-card">
+    <span class="score-icon" id="score-icon">🎉</span>
+    <div class="score-big" id="score-big"></div>
+    <div class="score-sub-text">out of 10</div>
+    <div class="score-msg" id="score-msg"></div>
+    <div class="score-detail" id="score-detail"></div>
+    <div class="breakdown">
+      <div class="bd c"><div class="bd-num" id="bd-c"></div><div class="bd-label">Correct</div></div>
+      <div class="bd w"><div class="bd-num" id="bd-w"></div><div class="bd-label">Incorrect</div></div>
+    </div>
+    <button class="restart-btn" onclick="restart()">Try Again</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "A plank is 200 cm long. 10% is cut off. How many cm are cut?",
+    answer: 20,
+    unit: "cm",
+    topic: "Percentage",
+    hint: "Formula: 10% of 200 = (10 ÷ 100) × 200 = ?",
+    explanation: "10% of 200 = (10 ÷ 100) × 200 = 20 cm"
+  },
+  {
+    text: "Out of 40 wooden chairs, 8 are damaged. What percentage are damaged?",
+    answer: 20,
+    unit: "%",
+    topic: "Percentage",
+    hint: "Formula: (damaged ÷ total) × 100 = ?",
+    explanation: "(8 ÷ 40) × 100 = 20%"
+  },
+  {
+    text: "The ratio of wood glue : sawdust is 2 : 1. How much sawdust is needed for 6 parts of glue?",
+    answer: 3,
+    unit: "parts",
+    topic: "Ratio",
+    hint: "If glue = 6, scale the ratio: 2 × 3 = 6, so sawdust = 1 × 3 = ?",
+    explanation: "Scale factor = 6 ÷ 2 = 3; sawdust = 1 × 3 = 3 parts"
+  },
+  {
+    text: "A table needs 5 kg of wood. How much wood is needed for 4 tables?",
+    answer: 20,
+    unit: "kg",
+    topic: "Proportion",
+    hint: "Formula: 5 kg × 4 tables = ?",
+    explanation: "5 × 4 = 20 kg"
+  },
+  {
+    text: "A carpenter uses 30 screws for 3 doors. How many screws are needed for 1 door?",
+    answer: 10,
+    unit: "screws",
+    topic: "Proportion",
+    hint: "Formula: 30 ÷ 3 = ?",
+    explanation: "30 ÷ 3 = 10 screws per door"
+  },
+  {
+    text: "25% of 80 planks are rejected. How many planks are rejected?",
+    answer: 20,
+    unit: "planks",
+    topic: "Percentage",
+    hint: "Formula: (25 ÷ 100) × 80 = ?",
+    explanation: "25% of 80 = (25 ÷ 100) × 80 = 20 planks"
+  },
+  {
+    text: "The ratio of length : width of a board is 4 : 1. If the length is 80 cm, find the width.",
+    answer: 20,
+    unit: "cm",
+    topic: "Ratio",
+    hint: "Scale factor = 80 ÷ 4 = 20, so width = 1 × 20 = ?",
+    explanation: "Scale factor = 80 ÷ 4 = 20; width = 1 × 20 = 20 cm"
+  },
+  {
+    text: "A polish mixture is prepared in the ratio 3 : 2 (polish : thinner). How much polish is needed if thinner is 10 litres?",
+    answer: 15,
+    unit: "litres",
+    topic: "Ratio",
+    hint: "Scale factor = 10 ÷ 2 = 5; polish = 3 × 5 = ?",
+    explanation: "Scale factor = 10 ÷ 2 = 5; polish = 3 × 5 = 15 litres"
+  },
+  {
+    text: "A carpenter earns Rs 1,200 for 5 jobs. How much does he earn for 1 job?",
+    answer: 240,
+    unit: "Rs",
+    topic: "Proportion",
+    hint: "Formula: 1200 ÷ 5 = ?",
+    explanation: "1200 ÷ 5 = Rs 240 per job"
+  },
+  {
+    text: "15% of 200 nails are bent. How many nails are bent?",
+    answer: 30,
+    unit: "nails",
+    topic: "Percentage",
+    hint: "Formula: (15 ÷ 100) × 200 = ?",
+    explanation: "15% of 200 = (15 ÷ 100) × 200 = 30 nails"
+  }
+];
+
+let current = 0;
+let userAnswers = new Array(10).fill(null);
+let checked = new Array(10).fill(false);
+
+const topicColors = {
+  'Percentage': '#6B3A1F',
+  'Ratio': '#1F4E6B',
+  'Proportion': '#2A5C2A'
+};
+
+function buildDots() {
+  const row = document.getElementById('dot-row');
+  row.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    let cls = 'dot';
+    if (i === current) cls += ' current';
+    else if (checked[i]) cls += (userAnswers[i] == questions[i].answer ? ' correct' : ' wrong');
+    d.className = cls;
+    d.textContent = i + 1;
+    d.title = `Q${i + 1}: ${questions[i].topic}`;
+    d.onclick = () => { current = i; render(); };
+    row.appendChild(d);
+  });
+}
+
+function render() {
+  const q = questions[current];
+  document.getElementById('q-tag').textContent = `Question ${current + 1}`;
+  document.getElementById('topic-tag').textContent = q.topic;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('hint').textContent = '💡 ' + q.hint;
+  document.getElementById('unit-label').textContent = q.unit;
+
+  const input = document.getElementById('answer-input');
+  input.value = userAnswers[current] !== null ? userAnswers[current] : '';
+  input.disabled = checked[current];
+  input.placeholder = q.unit === 'Rs' ? 'e.g. 240' : '?';
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback';
+  fb.textContent = '';
+
+  if (checked[current]) {
+    const ok = parseFloat(userAnswers[current]) === q.answer;
+    fb.className = 'feedback ' + (ok ? 'correct' : 'wrong');
+    fb.textContent = ok
+      ? `✓ Correct! ${q.explanation}`
+      : `✗ Not quite. The correct answer is ${q.answer} ${q.unit}. ${q.explanation}`;
+  }
+
+  const checkBtn = document.getElementById('check-btn');
+  checkBtn.disabled = checked[current];
+  checkBtn.textContent = checked[current] ? 'Done ✓' : 'Check';
+
+  document.getElementById('prev-btn').disabled = current === 0;
+
+  const isLast = current === questions.length - 1;
+  const allChecked = checked.every(Boolean);
+  const nextBtn = document.getElementById('next-btn');
+  if (isLast) {
+    nextBtn.textContent = allChecked ? 'See Results →' : 'Next →';
+    nextBtn.disabled = !checked[current];
+    nextBtn.onclick = allChecked ? showResults : () => navigate(1);
+  } else {
+    nextBtn.textContent = 'Next →';
+    nextBtn.disabled = !checked[current];
+    nextBtn.onclick = () => navigate(1);
+  }
+
+  document.getElementById('progress-fill').style.width = ((current + 1) / 10 * 100) + '%';
+  document.getElementById('progress-label').textContent = `${current + 1} / 10`;
+
+  buildDots();
+}
+
+document.getElementById('check-btn').addEventListener('click', () => {
+  const val = document.getElementById('answer-input').value.trim();
+  if (val === '') return;
+  userAnswers[current] = parseFloat(val);
+  checked[current] = true;
+  render();
+});
+
+document.getElementById('answer-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !checked[current]) document.getElementById('check-btn').click();
+});
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < questions.length) { current = next; render(); }
+}
+
+function showResults() {
+  const correct = userAnswers.filter((a, i) => parseFloat(a) === questions[i].answer).length;
+  const wrong = 10 - correct;
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('score-card').style.display = 'block';
+  document.getElementById('score-big').textContent = correct;
+  document.getElementById('bd-c').textContent = correct;
+  document.getElementById('bd-w').textContent = wrong;
+
+  const icons = ['😔','😐','🙂','😊','🌟','🏆'];
+  document.getElementById('score-icon').textContent = icons[Math.min(Math.floor(correct / 2), 5)];
+
+  const data = [
+    [0, 3, 'Keep practising!', 'Review the formulas for percentage, ratio and proportion.'],
+    [4, 6, 'Good effort!', 'You\'re building your skills — try again to improve.'],
+    [7, 9, 'Well done, carpenter!', 'Almost a full set — check the ones you missed.'],
+    [10, 10, 'Master craftsman!', 'A perfect score — outstanding work!']
+  ];
+  const [, , msg, detail] = data.find(([lo, hi]) => correct >= lo && correct <= hi);
+  document.getElementById('score-msg').textContent = msg;
+  document.getElementById('score-detail').textContent = detail;
+}
+
+function restart() {
+  current = 0;
+  userAnswers = new Array(10).fill(null);
+  checked = new Array(10).fill(false);
+  document.getElementById('score-card').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
+woodwork-quiz.html
+Displaying woodwork-quiz.html.
