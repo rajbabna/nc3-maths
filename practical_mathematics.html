@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical Mathematics: Complete Learning Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: #f8f9fa;
+            border-bottom: 2px solid #667eea;
+            overflow-x: auto;
+        }
+
+        .nav-tabs button {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tabs button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+
+        .nav-tabs button:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.3s;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .explanation {
+            background: #f0f4ff;
+            padding: 20px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .formula {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 5px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .example {
+            background: #d4edda;
+            padding: 20px;
+            border-left: 5px solid #28a745;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .example h4 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .exercise {
+            background: #e2e3e5;
+            padding: 20px;
+            border-left: 5px solid #6c757d;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .exercise h4 {
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+
+        .exercise input, .exercise select {
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #999;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.3s;
+            margin: 10px 5px 10px 0;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        .mcq {
+            background: #f8f9fa;
+            padding: 20px;
+            border: 2px solid #dee2e6;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .mcq h4 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .mcq-option {
+            margin: 10px 0;
+        }
+
+        .mcq-option input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .mcq-option label {
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 4px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #dee2e6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .note {
+            background: #fffacd;
+            padding: 15px;
+            border-left: 5px solid #ff9800;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs button {
+                min-width: 120px;
+                padding: 10px;
+                font-size: 0.9em;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 Practical Mathematics</h1>
+            <p>Complete Learning Guide with Exercises & MCQs</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-btn active" onclick="switchTab(0)">Shapes & Perimeter</button>
+            <button class="nav-btn" onclick="switchTab(1)">Volumes & Circles</button>
+            <button class="nav-btn" onclick="switchTab(2)">Financial Calculations</button>
+            <button class="nav-btn" onclick="switchTab(3)">Costing & Graphs</button>
+            <button class="nav-btn" onclick="switchTab(4)">Workplace Calculations</button>
+        </div>
+
+        <!-- Tab 1: Perimeters & Areas -->
+        <div class="content active" id="tab0">
+            <div class="section">
+                <h2>10. Perimeters and Areas of Plain Shapes</h2>
+
+                <h3>Rectangle</h3>
+                <div class="explanation">
+                    <p>A rectangle is a four-sided shape with opposite sides equal and all angles 90°.</p>
+                </div>
+                <div class="formula">
+                    Perimeter = 2(length + width)<br>
+                    Area = length × width
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>A rectangle has length 8 cm and width 5 cm</p>
+                    <p>Perimeter = 2(8 + 5) = 2(13) = 26 cm</p>
+                    <p>Area = 8 × 5 = 40 cm²</p>
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercise 1: Rectangle Calculations</h4>
+                    <p>A rectangular room has length 10 m and width 7 m.</p>
+                    <input type="number" id="rect-perim" placeholder="Enter perimeter (m)">
+                    <input type="number" id="rect-area" placeholder="Enter area (m²)">
+                    <button onclick="checkRectangle()">Check Answer</button>
+                    <div class="feedback" id="rect-feedback"></div>
+                </div>
+
+                <h3>Triangle</h3>
+                <div class="formula">
+                    Perimeter = sum of all three sides<br>
+                    Area = ½ × base × height
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>A triangle has sides 5 cm, 6 cm, 7 cm and height 5 cm</p>
+                    <p>Perimeter = 5 + 6 + 7 = 18 cm</p>
+                    <p>Area = ½ × 6 × 5 = 15 cm²</p>
+                </div>
+
+                <h3>Circle</h3>
+                <div class="formula">
+                    Perimeter (Circumference) = 2πr or πd<br>
+                    Area = πr²
+                </div>
+
+                <h3>Square</h3>
+                <div class="formula">
+                    Perimeter = 4 × side<br>
+                    Area = side²
+                </div>
+
+                <div class="mcq">
+                    <h4>MCQ 1: A square has a perimeter of 20 cm. What is its area?</h4>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq1" value="a" id="mcq1a">
+                        <label for="mcq1a">A) 25 cm²</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq1" value="b" id="mcq1b">
+                        <label for="mcq1b">B) 40 cm²</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq1" value="c" id="mcq1c">
+                        <label for="mcq1c">C) 100 cm²</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq1" value="d" id="mcq1d">
+                        <label for="mcq1d">D) 20 cm²</label>
+                    </div>
+                    <button onclick="checkMCQ('mcq1', 'a', 'If perimeter = 20 cm, then 4×side = 20, so side = 5 cm. Area = 5² = 25 cm²')">Submit Answer</button>
+                    <div class="feedback" id="mcq1-feedback"></div>
+                </div>
+
+                <div class="mcq">
+                    <h4>MCQ 2: A rectangle has length 12 m and width 8 m. What is its perimeter?</h4>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq2" value="a" id="mcq2a">
+                        <label for="mcq2a">A) 20 m</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq2" value="b" id="mcq2b">
+                        <label for="mcq2b">B) 40 m</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq2" value="c" id="mcq2c">
+                        <label for="mcq2c">C) 96 m</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq2" value="d" id="mcq2d">
+                        <label for="mcq2d">D) 80 m</label>
+                    </div>
+                    <button onclick="checkMCQ('mcq2', 'b', 'Perimeter = 2(12 + 8) = 2(20) = 40 m')">Submit Answer</button>
+                    <div class="feedback" id="mcq2-feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Volumes & Circles -->
+        <div class="content" id="tab1">
+            <div class="section">
+                <h2>11. Volumes of Prisms</h2>
+                <div class="explanation">
+                    <p>A prism is a 3D shape with a uniform cross-section. Volume is measured in cubic units (cm³, m³, etc.)</p>
+                </div>
+                <div class="formula">
+                    Volume = Base Area × Height
+                </div>
+
+                <h3>Rectangular Prism (Cuboid)</h3>
+                <div class="formula">
+                    Volume = length × width × height
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>A cuboid has length 10 cm, width 6 cm, height 4 cm</p>
+                    <p>Volume = 10 × 6 × 4 = 240 cm³</p>
+                </div>
+
+                <h3>Triangular Prism</h3>
+                <div class="formula">
+                    Volume = ½ × base × height × length
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>A triangular prism has base 4 cm, height 3 cm, length 10 cm</p>
+                    <p>Volume = ½ × 4 × 3 × 10 = 60 cm³</p>
+                </div>
+
+                <h3>Cylinder</h3>
+                <div class="formula">
+                    Volume = πr²h (where r is radius, h is height)
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>A cylinder has radius 5 cm and height 12 cm</p>
+                    <p>Volume = π × 5² × 12 = π × 25 × 12 = 300π ≈ 942.48 cm³</p>
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercise 2: Volume of Rectangular Prism</h4>
+                    <p>A water tank in the shape of a cuboid has dimensions: length 5 m, width 3 m, height 2.5 m</p>
+                    <input type="number" id="vol-prism" placeholder="Enter volume (m³)">
+                    <button onclick="checkVolume()">Check Answer</button>
+                    <div class="feedback" id="vol-feedback"></div>
+                </div>
+
+                <div class="mcq">
+                    <h4>MCQ 3: A cylindrical container has radius 7 cm and height 15 cm. What is its volume (use π ≈ 3.14)?</h4>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq3" value="a" id="mcq3a">
+                        <label for="mcq3a">A) 1543.4 cm³</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq3" value="b" id="mcq3b">
+                        <label for="mcq3b">B) 2307.9 cm³</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq3" value="c" id="mcq3c">
+                        <label for="mcq3c">C) 657 cm³</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq3" value="d" id="mcq3d">
+                        <label for="mcq3d">D) 3.14 cm³</label>
+                    </div>
+                    <button onclick="checkMCQ('mcq3', 'b', 'Volume = πr²h = 3.14 × 7² × 15 = 3.14 × 49 × 15 = 2307.9 cm³')">Submit Answer</button>
+                    <div class="feedback" id="mcq3-feedback"></div>
+                </div>
+
+                <h2>12. Area of a Circle</h2>
+                <div class="explanation">
+                    <p>A circle is a perfect round shape. All points on the circle are equidistant from the center.</p>
+                </div>
+                <div class="formula">
+                    Area = πr² (where r is radius)<br>
+                    Circumference = 2πr or πd (where d is diameter)
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>A circle has radius 6 cm</p>
+                    <p>Area = π × 6² = π × 36 ≈ 113.1 cm²</p>
+                    <p>Circumference = 2π × 6 = 12π ≈ 37.7 cm</p>
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercise 3: Area of Circle</h4>
+                    <p>A circular garden has diameter 14 m. Calculate its area (use π ≈ 3.14)</p>
+                    <input type="number" id="circle-area" placeholder="Enter area (m²)">
+                    <button onclick="checkCircle()">Check Answer</button>
+                    <div class="feedback" id="circle-feedback"></div>
+                </div>
+
+                <div class="mcq">
+                    <h4>MCQ 4: A circle has circumference 31.4 cm. What is its area (use π ≈ 3.14)?</h4>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq4" value="a" id="mcq4a">
+                        <label for="mcq4a">A) 78.5 cm²</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq4" value="b" id="mcq4b">
+                        <label for="mcq4b">B) 157 cm²</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq4" value="c" id="mcq4c">
+                        <label for="mcq4c">C) 314 cm²</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq4" value="d" id="mcq4d">
+                        <label for="mcq4d">D) 31.4 cm²</label>
+                    </div>
+                    <button onclick="checkMCQ('mcq4', 'a', 'From circumference: 2πr = 31.4, so r = 5 cm. Area = π × 5² = 3.14 × 25 = 78.5 cm²')">Submit Answer</button>
+                    <div class="feedback" id="mcq4-feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Financial Calculations -->
+        <div class="content" id="tab2">
+            <div class="section">
+                <h2>13. Financial Calculations</h2>
+
+                <h3>Profit and Loss</h3>
+                <div class="formula">
+                    Profit = Selling Price - Cost Price<br>
+                    Loss = Cost Price - Selling Price<br>
+                    Profit % = (Profit / Cost Price) × 100<br>
+                    Loss % = (Loss / Cost Price) × 100
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>An item costs Rs 100 and is sold for Rs 150</p>
+                    <p>Profit = 150 - 100 = Rs 50</p>
+                    <p>Profit % = (50/100) × 100 = 50%</p>
+                </div>
+
+                <h3>Discount</h3>
+                <div class="formula">
+                    Discount = Original Price × (Discount % / 100)<br>
+                    Selling Price = Original Price - Discount
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>An item costs Rs 500 with 20% discount</p>
+                    <p>Discount = 500 × 0.20 = Rs 100</p>
+                    <p>Selling Price = 500 - 100 = Rs 400</p>
+                </div>
+
+                <h3>Commission</h3>
+                <div class="formula">
+                    Commission = Sales Amount × (Commission % / 100)
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>A salesman sells goods worth Rs 10,000 at 5% commission</p>
+                    <p>Commission = 10,000 × 0.05 = Rs 500</p>
+                </div>
+
+                <h3>Simple Interest</h3>
+                <div class="formula">
+                    Simple Interest (SI) = (Principal × Rate × Time) / 100<br>
+                    Amount = Principal + SI
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>Principal Rs 5,000, Rate 8% per annum, Time 3 years</p>
+                    <p>SI = (5000 × 8 × 3) / 100 = Rs 1,200</p>
+                    <p>Amount = 5000 + 1200 = Rs 6,200</p>
+                </div>
+
+                <h3>Hire Purchase</h3>
+                <div class="explanation">
+                    <p>Hire purchase allows you to buy goods and pay in installments over time. Total cost includes the down payment plus all installments.</p>
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>A TV costs Rs 20,000. Down payment: Rs 5,000. 12 monthly installments of Rs 1,500</p>
+                    <p>Total Cost = 5,000 + (12 × 1,500) = 5,000 + 18,000 = Rs 23,000</p>
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercise 4: Simple Interest</h4>
+                    <p>A person invests Rs 8,000 at 6% per annum for 2 years. Calculate simple interest and total amount.</p>
+                    <input type="number" id="si-amount" placeholder="Enter Simple Interest (Rs)">
+                    <input type="number" id="si-total" placeholder="Enter Total Amount (Rs)">
+                    <button onclick="checkSI()">Check Answer</button>
+                    <div class="feedback" id="si-feedback"></div>
+                </div>
+
+                <div class="mcq">
+                    <h4>MCQ 5: An item marked at Rs 1,000 is sold at 15% discount. What is the selling price?</h4>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq5" value="a" id="mcq5a">
+                        <label for="mcq5a">A) Rs 150</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq5" value="b" id="mcq5b">
+                        <label for="mcq5b">B) Rs 850</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq5" value="c" id="mcq5c">
+                        <label for="mcq5c">C) Rs 1,150</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq5" value="d" id="mcq5d">
+                        <label for="mcq5d">D) Rs 1,000</label>
+                    </div>
+                    <button onclick="checkMCQ('mcq5', 'b', 'Discount = 1000 × 0.15 = Rs 150. Selling Price = 1000 - 150 = Rs 850')">Submit Answer</button>
+                    <div class="feedback" id="mcq5-feedback"></div>
+                </div>
+
+                <div class="mcq">
+                    <h4>MCQ 6: Cost price of an item is Rs 200 and selling price is Rs 260. What is the profit percentage?</h4>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq6" value="a" id="mcq6a">
+                        <label for="mcq6a">A) 30%</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq6" value="b" id="mcq6b">
+                        <label for="mcq6b">B) 26%</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq6" value="c" id="mcq6c">
+                        <label for="mcq6c">C) 60%</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq6" value="d" id="mcq6d">
+                        <label for="mcq6d">D) 13%</label>
+                    </div>
+                    <button onclick="checkMCQ('mcq6', 'a', 'Profit = 260 - 200 = 60. Profit % = (60/200) × 100 = 30%')">Submit Answer</button>
+                    <div class="feedback" id="mcq6-feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Costing & Graphs -->
+        <div class="content" id="tab3">
+            <div class="section">
+                <h2>15. Total Cost Related to Purchase of Materials</h2>
+                <div class="explanation">
+                    <p>When purchasing materials, we need to calculate total cost including quantity, unit price, taxes, and any delivery charges.</p>
+                </div>
+                <div class="formula">
+                    Total Cost = (Quantity × Unit Price) + Tax + Delivery Charges - Discount
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>Purchasing 50 kg cement at Rs 400/kg, 10% tax, Rs 500 delivery charge</p>
+                    <p>Material Cost = 50 × 400 = Rs 20,000</p>
+                    <p>Tax = 20,000 × 0.10 = Rs 2,000</p>
+                    <p>Total = 20,000 + 2,000 + 500 = Rs 22,500</p>
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercise 5: Material Purchase Cost</h4>
+                    <p>A contractor purchases 200 bricks at Rs 8 per brick, 15 sacks of sand at Rs 600 per sack. Tax is 5% and delivery is Rs 1,000.</p>
+                    <input type="number" id="bricks-cost" placeholder="Bricks cost (Rs)">
+                    <input type="number" id="sand-cost" placeholder="Sand cost (Rs)">
+                    <input type="number" id="total-cost" placeholder="Total cost (Rs)">
+                    <button onclick="checkMaterialCost()">Check Answer</button>
+                    <div class="feedback" id="mat-feedback"></div>
+                </div>
+
+                <h2>16. Costing for a Small Work</h2>
+                <div class="explanation">
+                    <p>Project costing involves estimating and calculating all costs: materials, labor, equipment, and overhead.</p>
+                </div>
+                <div class="example">
+                    <h4>Example: Small Renovation Project</h4>
+                    <table>
+                        <tr>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Unit</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                        </tr>
+                        <tr>
+                            <td>Paint</td>
+                            <td>10</td>
+                            <td>liters</td>
+                            <td>Rs 200</td>
+                            <td>Rs 2,000</td>
+                        </tr>
+                        <tr>
+                            <td>Labor</td>
+                            <td>5</td>
+                            <td>days</td>
+                            <td>Rs 500</td>
+                            <td>Rs 2,500</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4"><strong>Total</strong></td>
+                            <td><strong>Rs 4,500</strong></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h2>17. Interpret Graphs</h2>
+                <div class="explanation">
+                    <p>Graphs visually represent data and show relationships between variables. Common types include bar charts, line graphs, and pie charts.</p>
+                </div>
+
+                <h3>Reading Bar Charts</h3>
+                <div class="explanation">
+                    <p>Bar charts compare quantities across categories. Read the height of each bar against the y-axis scale.</p>
+                </div>
+                <div class="example">
+                    <h4>Example Interpretation:</h4>
+                    <p>A bar chart shows sales by quarter: Q1 = Rs 50,000, Q2 = Rs 75,000, Q3 = Rs 60,000, Q4 = Rs 90,000</p>
+                    <p>Highest sales in Q4, lowest in Q1. Total annual sales = Rs 275,000</p>
+                </div>
+
+                <h3>Reading Line Graphs</h3>
+                <div class="explanation">
+                    <p>Line graphs show trends over time. Connect the points to see if values increase, decrease, or remain constant.</p>
+                </div>
+
+                <h3>Reading Pie Charts</h3>
+                <div class="explanation">
+                    <p>Pie charts show parts of a whole as percentages. Each slice represents a proportion of the total.</p>
+                </div>
+
+                <div class="mcq">
+                    <h4>MCQ 7: Based on the example bar chart above, what is the average quarterly sales?</h4>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq7" value="a" id="mcq7a">
+                        <label for="mcq7a">A) Rs 68,750</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq7" value="b" id="mcq7b">
+                        <label for="mcq7b">B) Rs 50,000</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq7" value="c" id="mcq7c">
+                        <label for="mcq7c">C) Rs 90,000</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq7" value="d" id="mcq7d">
+                        <label for="mcq7d">D) Rs 275,000</label>
+                    </div>
+                    <button onclick="checkMCQ('mcq7', 'a', 'Average = Total / Number of quarters = 275,000 / 4 = Rs 68,750')">Submit Answer</button>
+                    <div class="feedback" id="mcq7-feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 5: Workplace Calculations -->
+        <div class="content" id="tab4">
+            <div class="section">
+                <h2>18. Workplace Measurements and Calculations</h2>
+
+                <h3>(i) Percentages</h3>
+                <div class="formula">
+                    Percentage = (Part / Whole) × 100<br>
+                    Part = (Percentage / 100) × Whole
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>If 30 out of 150 workers are absent, what percentage is absent?</p>
+                    <p>Percentage = (30/150) × 100 = 20%</p>
+                </div>
+
+                <h3>(ii) Fractions</h3>
+                <div class="explanation">
+                    <p>Fractions represent parts of a whole. Operations include adding, subtracting, multiplying, and dividing.</p>
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>A worker completes 2/5 of a job on Monday and 1/4 on Tuesday. Total completed = 2/5 + 1/4 = 8/20 + 5/20 = 13/20</p>
+                </div>
+
+                <h3>(iii) Mark Up</h3>
+                <div class="formula">
+                    Mark Up = Selling Price - Cost Price<br>
+                    Mark Up % = (Mark Up / Cost Price) × 100
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>Cost price Rs 100, selling price Rs 135</p>
+                    <p>Mark Up = 135 - 100 = Rs 35</p>
+                    <p>Mark Up % = (35/100) × 100 = 35%</p>
+                </div>
+
+                <h3>(iv) Mark Down</h3>
+                <div class="formula">
+                    Mark Down = Original Price - Reduced Price<br>
+                    Mark Down % = (Mark Down / Original Price) × 100
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>Original price Rs 500, reduced to Rs 400</p>
+                    <p>Mark Down = 500 - 400 = Rs 100</p>
+                    <p>Mark Down % = (100/500) × 100 = 20%</p>
+                </div>
+
+                <h3>(v) Metric to Imperial Conversion</h3>
+                <table>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Imperial</th>
+                        <th>Conversion</th>
+                    </tr>
+                    <tr>
+                        <td>1 km</td>
+                        <td>miles</td>
+                        <td>÷ 1.609</td>
+                    </tr>
+                    <tr>
+                        <td>1 m</td>
+                        <td>feet</td>
+                        <td>× 3.281</td>
+                    </tr>
+                    <tr>
+                        <td>1 cm</td>
+                        <td>inches</td>
+                        <td>÷ 2.54</td>
+                    </tr>
+                    <tr>
+                        <td>1 kg</td>
+                        <td>pounds</td>
+                        <td>× 2.205</td>
+                    </tr>
+                    <tr>
+                        <td>1 liter</td>
+                        <td>gallons</td>
+                        <td>÷ 3.785</td>
+                    </tr>
+                </table>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>Convert 5 kg to pounds: 5 × 2.205 = 11.025 pounds</p>
+                </div>
+
+                <h3>(vi) Measurements</h3>
+                <div class="explanation">
+                    <p>Workplace measurements include length, weight, volume, and area for construction, manufacturing, and logistics.</p>
+                </div>
+                <table>
+                    <tr>
+                        <th>Metric Units</th>
+                        <th>Conversion</th>
+                    </tr>
+                    <tr>
+                        <td>1 m = 100 cm = 1000 mm</td>
+                        <td>Length</td>
+                    </tr>
+                    <tr>
+                        <td>1 kg = 1000 g</td>
+                        <td>Weight</td>
+                    </tr>
+                    <tr>
+                        <td>1 liter = 1000 ml = 1000 cm³</td>
+                        <td>Volume</td>
+                    </tr>
+                    <tr>
+                        <td>1 m² = 10,000 cm²</td>
+                        <td>Area</td>
+                    </tr>
+                </table>
+
+                <h3>(vii) Ratios</h3>
+                <div class="formula">
+                    Ratio expresses relationship between two quantities<br>
+                    If A:B = 3:5 and A = 30, then B = 50
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>In a concrete mix, cement:sand:gravel = 1:2:4</p>
+                    <p>If cement = 5 kg, then sand = 10 kg, gravel = 20 kg</p>
+                </div>
+
+                <h3>(viii) Proportions</h3>
+                <div class="explanation">
+                    <p>Proportion is an equation stating that two ratios are equal.</p>
+                </div>
+                <div class="formula">
+                    If a:b = c:d, then ad = bc (cross multiplication)
+                </div>
+                <div class="example">
+                    <h4>Example:</h4>
+                    <p>If 4 workers complete a job in 10 days, how many days for 5 workers?</p>
+                    <p>4 × 10 = 5 × x, so x = 40/5 = 8 days</p>
+                </div>
+
+                <h3>(ix) Weights</h3>
+                <div class="explanation">
+                    <p>Weight measurements are crucial in construction and manufacturing for material estimation and costing.</p>
+                </div>
+                <table>
+                    <tr>
+                        <th>Unit</th>
+                        <th>Equivalent</th>
+                    </tr>
+                    <tr>
+                        <td>1 tonne (metric ton)</td>
+                        <td>1000 kg</td>
+                    </tr>
+                    <tr>
+                        <td>1 kg</td>
+                        <td>1000 g</td>
+                    </tr>
+                    <tr>
+                        <td>1 pound (lb)</td>
+                        <td>453.6 g</td>
+                    </tr>
+                </table>
+
+                <div class="exercise">
+                    <h4>Exercise 6: Workplace Conversions</h4>
+                    <p>A worker needs to carry 50 kg of materials. What is this in pounds? (1 kg = 2.205 lbs)</p>
+                    <input type="number" id="weight-convert" placeholder="Weight in pounds">
+                    <button onclick="checkWeight()">Check Answer</button>
+                    <div class="feedback" id="weight-feedback"></div>
+                </div>
+
+                <div class="exercise">
+                    <h4>Exercise 7: Ratio Problem</h4>
+                    <p>A paint mixture requires colors in ratio Red:Blue:White = 2:3:5. If Red = 6 liters, find total liters needed.</p>
+                    <input type="number" id="blue-amount" placeholder="Blue (liters)">
+                    <input type="number" id="white-amount" placeholder="White (liters)">
+                    <input type="number" id="total-paint" placeholder="Total (liters)">
+                    <button onclick="checkRatio()">Check Answer</button>
+                    <div class="feedback" id="ratio-feedback"></div>
+                </div>
+
+                <div class="mcq">
+                    <h4>MCQ 8: Convert 2.5 meters to centimeters</h4>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq8" value="a" id="mcq8a">
+                        <label for="mcq8a">A) 25 cm</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq8" value="b" id="mcq8b">
+                        <label for="mcq8b">B) 250 cm</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq8" value="c" id="mcq8c">
+                        <label for="mcq8c">C) 2500 cm</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq8" value="d" id="mcq8d">
+                        <label for="mcq8d">D) 0.25 cm</label>
+                    </div>
+                    <button onclick="checkMCQ('mcq8', 'b', '2.5 m × 100 = 250 cm')">Submit Answer</button>
+                    <div class="feedback" id="mcq8-feedback"></div>
+                </div>
+
+                <div class="mcq">
+                    <h4>MCQ 9: 40 out of 200 employees are absent. What percentage?</h4>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq9" value="a" id="mcq9a">
+                        <label for="mcq9a">A) 10%</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq9" value="b" id="mcq9b">
+                        <label for="mcq9b">B) 20%</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq9" value="c" id="mcq9c">
+                        <label for="mcq9c">C) 40%</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq9" value="d" id="mcq9d">
+                        <label for="mcq9d">D) 5%</label>
+                    </div>
+                    <button onclick="checkMCQ('mcq9', 'b', 'Percentage = (40/200) × 100 = 20%')">Submit Answer</button>
+                    <div class="feedback" id="mcq9-feedback"></div>
+                </div>
+
+                <div class="mcq">
+                    <h4>MCQ 10: A cost price is Rs 150 and mark up is Rs 50. What is the mark up percentage?</h4>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq10" value="a" id="mcq10a">
+                        <label for="mcq10a">A) 33.33%</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq10" value="b" id="mcq10b">
+                        <label for="mcq10b">B) 50%</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq10" value="c" id="mcq10c">
+                        <label for="mcq10c">C) 25%</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" name="mcq10" value="d" id="mcq10d">
+                        <label for="mcq10d">D) 66.67%</label>
+                    </div>
+                    <button onclick="checkMCQ('mcq10', 'a', 'Mark up % = (50/150) × 100 = 33.33%')">Submit Answer</button>
+                    <div class="feedback" id="mcq10-feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📚 Practical Mathematics Learning Guide | All Rights Reserved © 2024</p>
+            <p>Remember: Practice makes perfect! Try to solve these problems without looking at the solutions first.</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabIndex) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(`tab${tabIndex}`).classList.add('active');
+            buttons[tabIndex].classList.add('active');
+        }
+
+        function checkRectangle() {
+            const perim = parseFloat(document.getElementById('rect-perim').value);
+            const area = parseFloat(document.getElementById('rect-area').value);
+            const feedback = document.getElementById('rect-feedback');
+            
+            const correctPerim = 2 * (10 + 7);
+            const correctArea = 10 * 7;
+            
+            if (Math.abs(perim - correctPerim) < 0.1 && Math.abs(area - correctArea) < 0.1) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = '✓ Correct! Perimeter = 2(10+7) = 34 m, Area = 10×7 = 70 m²';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = '✗ Incorrect. Try again! Remember: Perimeter = 2(L+W), Area = L×W';
+            }
+        }
+
+        function checkVolume() {
+            const vol = parseFloat(document.getElementById('vol-prism').value);
+            const feedback = document.getElementById('vol-feedback');
+            const correct = 5 * 3 * 2.5;
+            
+            if (Math.abs(vol - correct) < 0.1) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = '✓ Correct! Volume = 5 × 3 × 2.5 = 37.5 m³';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `✗ Incorrect. The correct answer is ${correct} m³`;
+            }
+        }
+
+        function checkCircle() {
+            const area = parseFloat(document.getElementById('circle-area').value);
+            const feedback = document.getElementById('circle-feedback');
+            const radius = 7;
+            const correct = 3.14 * radius * radius;
+            
+            if (Math.abs(area - correct) < 1) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `✓ Correct! Area = π × 7² = 3.14 × 49 = ${correct} m²`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `✗ Incorrect. Diameter = 14 m, so radius = 7 m. Area = 3.14 × 49 = ${correct} m²`;
+            }
+        }
+
+        function checkSI() {
+            const si = parseFloat(document.getElementById('si-amount').value);
+            const total = parseFloat(document.getElementById('si-total').value);
+            const feedback = document.getElementById('si-feedback');
+            
+            const correctSI = (8000 * 6 * 2) / 100;
+            const correctTotal = 8000 + correctSI;
+            
+            if (Math.abs(si - correctSI) < 0.1 && Math.abs(total - correctTotal) < 0.1) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `✓ Correct! SI = (8000 × 6 × 2) / 100 = Rs ${correctSI}. Total = Rs ${correctTotal}`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `✗ Incorrect. SI = Rs ${correctSI}, Total Amount = Rs ${correctTotal}`;
+            }
+        }
+
+        function checkMaterialCost() {
+            const bricksCost = parseFloat(document.getElementById('bricks-cost').value);
+            const sandCost = parseFloat(document.getElementById('sand-cost').value);
+            const totalCost = parseFloat(document.getElementById('total-cost').value);
+            const feedback = document.getElementById('mat-feedback');
+            
+            const correctBricks = 200 * 8;
+            const correctSand = 15 * 600;
+            const subtotal = correctBricks + correctSand;
+            const tax = subtotal * 0.05;
+            const correctTotal = subtotal + tax + 1000;
+            
+            if (Math.abs(bricksCost - correctBricks) < 1 && Math.abs(sandCost - correctSand) < 1 && Math.abs(totalCost - correctTotal) < 1) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `✓ Correct! Bricks: Rs ${correctBricks}, Sand: Rs ${correctSand}, Tax: Rs ${tax}, Total: Rs ${correctTotal}`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `✗ Incorrect. Bricks: Rs ${correctBricks}, Sand: Rs ${correctSand}, Total after tax and delivery: Rs ${correctTotal}`;
+            }
+        }
+
+        function checkWeight() {
+            const weight = parseFloat(document.getElementById('weight-convert').value);
+            const feedback = document.getElementById('weight-feedback');
+            const correct = 50 * 2.205;
+            
+            if (Math.abs(weight - correct) < 0.5) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `✓ Correct! 50 kg × 2.205 = ${correct.toFixed(2)} pounds`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `✗ Incorrect. The correct answer is ${correct.toFixed(2)} pounds`;
+            }
+        }
+
+        function checkRatio() {
+            const blue = parseFloat(document.getElementById('blue-amount').value);
+            const white = parseFloat(document.getElementById('white-amount').value);
+            const total = parseFloat(document.getElementById('total-paint').value);
+            const feedback = document.getElementById('ratio-feedback');
+            
+            const correctBlue = 9;
+            const correctWhite = 15;
+            const correctTotal = 30;
+            
+            if (Math.abs(blue - correctBlue) < 0.1 && Math.abs(white - correctWhite) < 0.1 && Math.abs(total - correctTotal) < 0.1) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `✓ Correct! If Red:Blue:White = 2:3:5 and Red=6, then Blue=9, White=15, Total=30 liters`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `✗ Incorrect. Red=6 (ratio 2), so one unit=3. Blue=3×3=9, White=5×3=15, Total=30 liters`;
+            }
+        }
+
+        function checkMCQ(mcqName, correctAnswer, explanation) {
+            const selected = document.querySelector(`input[name="${mcqName}"]:checked`);
+            const feedback = document.getElementById(`${mcqName}-feedback`);
+            
+            if (!selected) {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Please select an answer first.';
+                return;
+            }
+            
+            if (selected.value === correctAnswer) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `✓ Correct! ${explanation}`;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `✗ Incorrect. ${explanation}`;
+            }
+        }
+    </script>
+</body>
+</html>
